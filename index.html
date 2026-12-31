@@ -1,0 +1,1198 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 - Spring Edition</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --gold: #ffdf80;
+    --pink: #ffb6d9;
+    --text: #fff8e9;
+    --dark: rgba(65, 8, 45, .82);
+}
+
+/* NỀN TỰ ĐỘNG ĐỔI MÀU */
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    background: linear-gradient(
+        -45deg,
+        #e84393,
+        #a91b62,
+        #7b2cbf,
+        #d62828,
+        #ff8c42,
+        #c2185b
+    );
+    background-size: 400% 400%;
+    animation: tetColorChange 18s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes tetColorChange {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 100% 50%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* PHÁO HOA */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    width: 100%;
+    max-width: 570px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 2px solid rgba(255, 225, 145, .9);
+    border-radius: 25px;
+    background: rgba(65, 8, 45, .78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 25px rgba(255, 182, 217, .35),
+        0 0 70px rgba(255, 65, 160, .25);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255, 220, 180, .4);
+    border-radius: 19px;
+    pointer-events: none;
+}
+
+.year {
+    color: #ffdf80;
+    font-size: clamp(42px, 10vw, 68px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 15px rgba(255, 209, 94, .65),
+        0 0 30px rgba(255, 105, 180, .5);
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: #fff0c4;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.decor {
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.recipient {
+    font-size: 25px;
+    color: #ffe18b;
+    font-weight: bold;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.wish {
+    color: #fff8e9;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+    text-align: center;
+    margin: 20px 5px;
+}
+
+.signature {
+    color: #ffd783;
+    font-style: italic;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* MÀN HÌNH MỞ THIỆP */
+
+.open-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(
+        -45deg,
+        #e84393,
+        #a91b62,
+        #7b2cbf,
+        #d62828,
+        #ff8c42,
+        #c2185b
+    );
+    background-size: 400% 400%;
+    animation: tetColorChange 18s ease infinite;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+
+.open-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gift-box {
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+    padding: 35px 22px;
+    border: 1px solid #ffdf80;
+    border-radius: 25px;
+    background: rgba(65, 8, 45, .85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 45px rgba(255, 105, 180, .35);
+}
+
+.gift-icon {
+    font-size: 85px;
+    animation: giftBounce 1.5s infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-12px) rotate(4deg);
+    }
+}
+
+.gift-box h2 {
+    color: #ffdf8b;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.gift-box p {
+    color: #ffe1ef;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.main-button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 22px;
+    color: #6b1746;
+    background: linear-gradient(135deg, #ffe9a2, #e8b94f);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 210, 100, .25);
+    transition: .25s;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 210, 100, .4);
+}
+
+.firework-button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    color: #ffe7a2;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 220, 130, .5);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.music-note {
+    color: #ffd1e8;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* TRANG QUẢN TRỊ */
+
+.admin-page {
+    width: 100%;
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.admin-card {
+    background: rgba(65, 8, 45, .85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 182, 217, .6);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+}
+
+.admin-title {
+    color: #ffdf8b;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.admin-description {
+    color: #f1c5dc;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: #ffe5a2;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: white;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, .55);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ffb6d9;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.admin-button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #eac56b;
+    color: #5b153b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-button:hover {
+    opacity: .85;
+}
+
+.recipient-list {
+    margin-top: 25px;
+}
+
+.recipient-list h3 {
+    color: #ffdf8b;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.recipient-item {
+    padding: 13px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .05);
+}
+
+.recipient-name {
+    color: #ffe5a2;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.recipient-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.recipient-actions button {
+    padding: 7px 11px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.copy-button {
+    background: #eac56b;
+    color: #5b153b;
+}
+
+.delete-button {
+    background: #a52b5b;
+    color: white;
+}
+
+.empty-list {
+    color: #e5bfd5;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+.admin-message {
+    font-size: 13px;
+    margin-top: 12px;
+    color: #ffe5a2;
+    min-height: 18px;
+}
+
+.admin-link {
+    color: #f4d47c;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+/* YOUTUBE PLAYER ẨN */
+
+#youtube-player-container {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -9999px;
+    top: -9999px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 30px 17px;
+    }
+
+    .wish {
+        font-size: 15px;
+    }
+
+    .admin-card {
+        padding: 18px;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .open-overlay,
+    .gift-icon {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- YOUTUBE PLAYER -->
+<div id="youtube-player-container">
+    <div id="youtube-player"></div>
+</div>
+
+<!-- THIỆP CHÚC TẾT -->
+<div id="mainPage" class="page">
+    <div class="card">
+
+        <div class="decor">🌸 🧧 🌸</div>
+
+        <div class="subtitle">XUÂN SUM VẦY</div>
+
+        <div class="year">2027</div>
+
+        <div class="subtitle">HAPPY NEW YEAR</div>
+
+        <div class="decor">🏮 🌼 🎆</div>
+
+        <div id="recipientName" class="recipient">
+            Gửi bạn thân mến!
+        </div>
+
+        <div id="wishContent" class="wish"></div>
+
+        <button class="firework-button"
+                onclick="launchFireworks(5)">
+            🏮 ĐÓN LỘC ĐẦU XUÂN 🎆
+        </button>
+
+        <div class="signature">
+            🌸 Chúc Mừng Năm Mới 2027 – Vạn Sự Như Ý ❤️
+        </div>
+
+    </div>
+</div>
+
+<!-- HỘP QUÀ MỞ THIỆP -->
+<div id="openOverlay" class="open-overlay">
+    <div class="gift-box">
+
+        <div class="gift-icon">🧧</div>
+
+        <h2>Bạn có một tấm thiệp chúc Tết đặc biệt!</h2>
+
+        <p>
+            Xuân mới đã về, mang theo những lời chúc
+            bình an, may mắn và hạnh phúc.
+            Hãy mở món quà đầu năm nhé!
+        </p>
+
+        <button class="main-button" onclick="openCard()">
+            🌸 MỞ THIỆP & BẬT NHẠC 🌸
+        </button>
+
+        <div class="music-note">
+            🎵 Nhạc xuân chào năm mới
+        </div>
+
+    </div>
+</div>
+
+<!-- TRANG QUẢN LÝ -->
+<div id="adminPage" class="admin-page" style="display:none;">
+    <div class="admin-card">
+
+        <h2 class="admin-title">
+            🧧 QUẢN LÝ THIỆP TẾT 2027
+        </h2>
+
+        <p class="admin-description">
+            Tạo thiệp chúc mừng năm mới riêng cho từng người.
+            Nếu không nhập lời chúc riêng, hệ thống sẽ tự động
+            sử dụng lời chúc mặc định.
+        </p>
+
+        <div class="form-group">
+            <label for="inputName">Tên người nhận *</label>
+            <input id="inputName"
+                   type="text"
+                   placeholder="Ví dụ: Nguyễn Văn A">
+        </div>
+
+        <div class="form-group">
+            <label for="inputWish">
+                Lời chúc riêng (không bắt buộc)
+            </label>
+            <textarea id="inputWish"
+                      placeholder="Để trống nếu muốn sử dụng lời chúc mặc định..."></textarea>
+        </div>
+
+        <button class="admin-button" onclick="createRecipient()">
+            🌸 TẠO THIỆP & LINK
+        </button>
+
+        <div id="adminMessage" class="admin-message"></div>
+
+        <div class="recipient-list">
+            <h3>📋 DANH SÁCH THIỆP ĐÃ TẠO</h3>
+            <div id="recipientList"></div>
+        </div>
+
+        <a class="admin-link" href="./index.html">
+            ← Xem trang thiệp
+        </a>
+
+    </div>
+</div>
+
+<script>
+/* =========================================
+   1. LỜI CHÚC MẶC ĐỊNH
+========================================= */
+
+const defaultWish = `Chúc bạn một năm mới
+Nhiều sức khỏe hạnh phúc
+Ưng ý
+Chăm chí
+Ước gì được nây
+Thành công 💖`;
+
+
+/* =========================================
+   2. NHẠC YOUTUBE NỀN
+========================================= */
+
+const YOUTUBE_VIDEO_ID = "IbrGGnBPIIk";
+
+let youtubePlayer = null;
+let youtubeReady = false;
+let musicRequested = false;
+let playerInitialized = false;
+
+function onYouTubeIframeAPIReady() {
+    if (playerInitialized) return;
+
+    playerInitialized = true;
+
+    youtubePlayer = new YT.Player("youtube-player", {
+        height: "1",
+        width: "1",
+        videoId: YOUTUBE_VIDEO_ID,
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            playlist: YOUTUBE_VIDEO_ID,
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+            onReady: function(event) {
+                youtubeReady = true;
+                event.target.setVolume(70);
+
+                if (musicRequested) {
+                    playMusic();
+                }
+            },
+
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.ENDED) {
+                    event.target.seekTo(0);
+                    event.target.playVideo();
+                }
+            },
+
+            onError: function(error) {
+                console.error("YouTube Player Error:", error.data);
+            }
+        }
+    });
+}
+
+function playMusic() {
+    musicRequested = true;
+
+    if (!youtubeReady || !youtubePlayer) {
+        return;
+    }
+
+    try {
+        youtubePlayer.setVolume(70);
+        youtubePlayer.playVideo();
+    } catch (error) {
+        console.error("Không thể phát nhạc:", error);
+    }
+}
+
+(function loadYouTubeAPI() {
+    if (window.YT && window.YT.Player) {
+        onYouTubeIframeAPIReady();
+        return;
+    }
+
+    if (document.querySelector(
+        'script[src="https://www.youtube.com/iframe_api"]'
+    )) {
+        return;
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(script);
+})();
+
+
+/* =========================================
+   3. NÉN DỮ LIỆU LINK
+========================================= */
+
+function uint8ToBase64(bytes) {
+    let binary = "";
+    const chunkSize = 0x8000;
+
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(
+            ...bytes.subarray(i, i + chunkSize)
+        );
+    }
+
+    return btoa(binary)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/g, "");
+}
+
+function base64ToUint8(base64) {
+    base64 = base64.replace(/-/g, "+").replace(/_/g, "/");
+
+    while (base64.length % 4) {
+        base64 += "=";
+    }
+
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    return bytes;
+}
+
+async function compressData(data) {
+    const json = JSON.stringify(data);
+    const bytes = new TextEncoder().encode(json);
+
+    try {
+        if ("CompressionStream" in window) {
+            const stream = new Blob([bytes])
+                .stream()
+                .pipeThrough(new CompressionStream("gzip"));
+
+            const compressed = new Uint8Array(
+                await new Response(stream).arrayBuffer()
+            );
+
+            return "g" + uint8ToBase64(compressed);
+        }
+    } catch (error) {
+        console.warn("GZIP không khả dụng.");
+    }
+
+    return "j" + uint8ToBase64(bytes);
+}
+
+async function decompressData(value) {
+    if (!value || value.length < 2) {
+        throw new Error("Dữ liệu thiệp không hợp lệ.");
+    }
+
+    const type = value.charAt(0);
+    const bytes = base64ToUint8(value.substring(1));
+
+    let json;
+
+    if (type === "g") {
+        if (!("DecompressionStream" in window)) {
+            throw new Error("Trình duyệt không hỗ trợ giải nén.");
+        }
+
+        const stream = new Blob([bytes])
+            .stream()
+            .pipeThrough(new DecompressionStream("gzip"));
+
+        const result = new Uint8Array(
+            await new Response(stream).arrayBuffer()
+        );
+
+        json = new TextDecoder().decode(result);
+
+    } else if (type === "j") {
+        json = new TextDecoder().decode(bytes);
+
+    } else {
+        throw new Error("Định dạng link không hợp lệ.");
+    }
+
+    return JSON.parse(json);
+}
+
+
+/* =========================================
+   4. TẠO LINK THIỆP
+========================================= */
+
+async function generateLink(name, wish) {
+    const payload = { n: name };
+
+    if (wish && wish.trim()) {
+        payload.w = wish.trim();
+    }
+
+    const compressed = await compressData(payload);
+    const url = new URL(window.location.href);
+
+    url.search = "";
+    url.hash = "";
+
+    url.searchParams.set("d", compressed);
+
+    return url.toString();
+}
+
+
+/* =========================================
+   5. ĐỌC THÔNG TIN NGƯỜI NHẬN
+========================================= */
+
+async function loadRecipient() {
+    const params = new URLSearchParams(window.location.search);
+    const data = params.get("d");
+
+    if (!data) {
+        const oldName = params.get("name");
+        const oldWish = params.get("wish");
+
+        if (oldName) {
+            document.getElementById("recipientName").textContent =
+                "Gửi " + oldName + "!";
+
+            document.getElementById("wishContent").textContent =
+                oldWish || defaultWish;
+
+            return;
+        }
+
+        document.getElementById("recipientName").textContent =
+            "Gửi bạn thân mến!";
+
+        document.getElementById("wishContent").textContent =
+            defaultWish;
+
+        return;
+    }
+
+    try {
+        const payload = await decompressData(data);
+
+        document.getElementById("recipientName").textContent =
+            payload.n ? "Gửi " + payload.n + "!" : "Gửi bạn thân mến!";
+
+        document.getElementById("wishContent").textContent =
+            payload.w || defaultWish;
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("recipientName").textContent =
+            "Gửi bạn thân mến!";
+
+        document.getElementById("wishContent").textContent =
+            defaultWish;
+    }
+}
+
+
+/* =========================================
+   6. MỞ THIỆP VÀ BẬT NHẠC
+========================================= */
+
+function openCard() {
+    document.getElementById("openOverlay")
+        .classList.add("hidden");
+
+    // Yêu cầu phát nhạc ngay từ thao tác nhấn nút
+    playMusic();
+
+    launchFireworks(8);
+}
+
+
+/* =========================================
+   7. QUẢN LÝ NGƯỜI NHẬN
+========================================= */
+
+const STORAGE_KEY = "newyear2027_recipients";
+
+function getRecipients() {
+    try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveRecipients(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function showAdminMessage(message) {
+    document.getElementById("adminMessage").textContent = message;
+}
+
+async function createRecipient() {
+    const nameInput = document.getElementById("inputName");
+    const wishInput = document.getElementById("inputWish");
+
+    const name = nameInput.value.trim();
+    const wish = wishInput.value.trim();
+
+    if (!name) {
+        showAdminMessage("⚠️ Vui lòng nhập tên người nhận.");
+        nameInput.focus();
+        return;
+    }
+
+    try {
+        const link = await generateLink(name, wish);
+        const list = getRecipients();
+
+        list.unshift({
+            id: Date.now(),
+            name: name,
+            wish: wish,
+            link: link,
+            createdAt: new Date().toLocaleString("vi-VN")
+        });
+
+        saveRecipients(list);
+        renderRecipientList();
+
+        nameInput.value = "";
+        wishInput.value = "";
+
+        showAdminMessage("✅ Đã tạo thiệp thành công!");
+
+    } catch (error) {
+        console.error(error);
+        showAdminMessage("❌ Không thể tạo link thiệp.");
+    }
+}
+
+async function copyLink(link, button) {
+    try {
+        await navigator.clipboard.writeText(link);
+
+        const oldText = button.textContent;
+        button.textContent = "✓ Đã sao chép";
+
+        setTimeout(() => {
+            button.textContent = oldText;
+        }, 1500);
+
+    } catch (error) {
+        const textarea = document.createElement("textarea");
+        textarea.value = link;
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            document.execCommand("copy");
+            button.textContent = "✓ Đã sao chép";
+
+            setTimeout(() => {
+                button.textContent = "📋 Copy link";
+            }, 1500);
+
+        } catch (copyError) {
+            alert("Không thể sao chép link. Vui lòng copy thủ công.");
+        }
+
+        textarea.remove();
+    }
+}
+
+function deleteRecipient(id) {
+    if (!confirm("Bạn có chắc chắn muốn xóa thiệp này?")) {
+        return;
+    }
+
+    const list = getRecipients().filter(item => item.id !== id);
+
+    saveRecipients(list);
+    renderRecipientList();
+
+    showAdminMessage("Đã xóa thiệp.");
+}
+
+function renderRecipientList() {
+    const container = document.getElementById("recipientList");
+    const list = getRecipients();
+
+    if (!list.length) {
+        container.innerHTML =
+            '<div class="empty-list">Chưa có thiệp nào được tạo.</div>';
+        return;
+    }
+
+    container.innerHTML = "";
+
+    list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "recipient-item";
+
+        const name = document.createElement("div");
+        name.className = "recipient-name";
+        name.textContent = "🧧 " + item.name;
+
+        const actions = document.createElement("div");
+        actions.className = "recipient-actions";
+
+        const copyButton = document.createElement("button");
+        copyButton.className = "copy-button";
+        copyButton.textContent = "📋 Copy link";
+
+        copyButton.addEventListener("click", function() {
+            copyLink(item.link, this);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "🗑 Xóa";
+
+        deleteButton.addEventListener("click", function() {
+            deleteRecipient(item.id);
+        });
+
+        actions.appendChild(copyButton);
+        actions.appendChild(deleteButton);
+
+        div.appendChild(name);
+        div.appendChild(actions);
+
+        container.appendChild(div);
+    });
+}
+
+
+/* =========================================
+   8. PHÁO HOA
+========================================= */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationRunning = false;
+
+function resizeCanvas() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function random(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function createFirework(x, y) {
+    const colors = [
+        "#ff69b4",
+        "#ff1493",
+        "#ffd700",
+        "#ffb6c1",
+        "#ffffff",
+        "#ff4500",
+        "#da70d6",
+        "#ff85b3"
+    ];
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    const count = 65;
+
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = random(1.5, 5.5);
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            radius: random(1.5, 3),
+            color: color,
+            gravity: 0.035
+        });
+    }
+}
+
+function launchFireworks(number = 5) {
+    for (let i = 0; i < number; i++) {
+        setTimeout(() => {
+            createFirework(
+                random(70, Math.max(71, window.innerWidth - 70)),
+                random(70, window.innerHeight * .65)
+            );
+
+            if (!animationRunning) {
+                animationRunning = true;
+                animateFireworks();
+            }
+        }, i * 250);
+    }
+}
+
+function animateFireworks() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles = particles.filter(
+        particle => particle.alpha > 0.02
+    );
+
+    particles.forEach(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += particle.gravity;
+
+        particle.vx *= 0.99;
+        particle.vy *= 0.99;
+
+        particle.alpha -= 0.012;
+
+        ctx.globalAlpha = particle.alpha;
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = particle.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = particle.color;
+
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    if (particles.length > 0) {
+        requestAnimationFrame(animateFireworks);
+    } else {
+        animationRunning = false;
+
+        ctx.clearRect(
+            0,
+            0,
+            window.innerWidth,
+            window.innerHeight
+        );
+    }
+}
+
+
+/* =========================================
+   9. PHÁO HOA TỰ ĐỘNG
+========================================= */
+
+setInterval(() => {
+    if (
+        document.getElementById("mainPage").style.display !== "none"
+        &&
+        document.getElementById("openOverlay")
+            .classList.contains("hidden")
+    ) {
+        launchFireworks(2);
+    }
+}, 6500);
+
+
+/* =========================================
+   10. KHỞI TẠO TRANG
+========================================= */
+
+document.addEventListener("DOMContentLoaded", async function() {
+    const params = new URLSearchParams(window.location.search);
+    const isAdmin = params.get("admin") === "1";
+
+    if (isAdmin) {
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("openOverlay").style.display = "none";
+        document.getElementById("adminPage").style.display = "block";
+
+        renderRecipientList();
+
+    } else {
+        document.getElementById("adminPage").style.display = "none";
+
+        await loadRecipient();
+    }
+});
+</script>
+
+<!-- YOUTUBE IFRAME API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+
+</body>
+</html>
